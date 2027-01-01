@@ -1,0 +1,27 @@
+<!-- 장바구니 제안 시안. 실제 화면을 재서 다시 그리고 .collect 한 줄만 더했다. 고친 뒤 node build.mjs -->
+<header class="nav">
+  <p class="time">9:41</p>
+  <svg class="signal" aria-hidden="true" width="68" height="13" viewBox="0 0 68 13"><g fill="currentColor"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3.5" width="3" height="8.5" rx="1"/><rect x="15" y="1" width="3" height="11" rx="1"/><rect x="42" y="1" width="23" height="11.5" rx="3.5"/></g><path d="M23 5a9 9 0 0 1 12 0M25.5 8a5 5 0 0 1 7 0M29 11h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  <div class="go"><button type="button" aria-label="뒤로">{chevron-left}</button><button type="button" aria-label="홈">{house}</button></div>
+  <h1>장바구니</h1>
+</header>
+<div class="all">{on}<span>모두선택</span><button type="button">선택삭제</button></div>
+<section class="seller">
+  <h2>{on}<span>폭신한집</span></h2>
+  <article class="item" id="i1">
+    {on}<span class="photo"><img src="images/sofa.jpg" width="72" height="72" alt=""></span>
+    <div class="info"><p class="name">[폭신한집] [5만원쿠폰] 부클 패브릭 거실 2인 소파</p><p class="ship"><span>배송비 45,000원 착불</span><i></i><span>업체직접배송</span></p></div>
+    <button type="button" class="remove" aria-label="상품 삭제하기">{x}</button>
+  </article>
+  <div class="pick"><p class="option">색상: 아이보리 / 사이즈: 2인용 1500</p><button type="button" class="drop" aria-label="옵션 삭제하기">{x}</button>
+    <div class="count"><button type="button" aria-label="1개 빼기">{minus}</button><span>1</span><button type="button" aria-label="1개 더하기">{plus}</button></div><p class="each">199,000원</p></div>
+  <div class="act"><button type="button">옵션변경</button><i></i><button type="button" class="blue">구매하기</button><strong class="price">199,000원</strong></div>
+  <p class="cod"><span>배송비 착불 <b>45,000원</b></span>{info}</p>
+</section>
+<section class="sum" aria-label="총 금액">
+  <div class="top"><span>총 금액 (1개)</span>{up}<span class="won">199,000원</span></div>
+  <div><span>상품 금액</span><span class="won">199,000원</span></div>
+  <div><span>배송비</span><span class="won">0원</span></div>
+  <p class="collect">받을 때 낼 착불 배송비&#9;45,000원{info}</p>
+</section>
+<div class="bottom"><p class="total"><span>총 <b>1개</b></span><strong>199,000원</strong>{down}</p><button type="button" class="cta">구매하기</button></div>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>디자인대로 만들었는지 자동으로 확인해요</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="look">
+<header class="top">
+  <h1>디자인대로 만들었는지 자동으로 확인해요</h1>
+  <p>앱에서 디자인과 달라진 곳을 찾아 줘요. AI와 함께 만든 디자인 도구예요</p>
+</header>
+<main>
+  <section class="controls" aria-labelledby="c-title">
+    <div class="panel-head"><h2 id="c-title" tabindex="-1">무엇을 바꿀까요?</h2><button id="reset" class="text" type="button">되돌리기</button></div>
+    <div id="changes"></div>
+  </section>
+  <section class="stage" aria-label="시안과 앱 화면">
+    <div class="bar">
+      <p id="status" aria-live="polite"></p>
+      <button id="shuffle" class="second" type="button">문제로 돌아가기</button>
+      <button id="scan" class="main" type="button" disabled>자동으로 찾기</button>
+      <div class="flip" role="group" aria-label="볼 화면"><button type="button" data-view="design" aria-pressed="false">시안<small>디자이너가 그린 화면</small></button><button type="button" data-view="app" aria-pressed="true">앱<small>개발자가 만든 화면</small></button></div>
+    </div>
+    <div class="phones" data-view="app">
+      <figure class="f-design"><figcaption><b>시안</b> 디자이너가 그린 화면</figcaption><div class="phone"><iframe id="design" title="시안 화면" tabindex="-1"></iframe></div></figure>
+      <figure class="f-app"><figcaption><b>앱</b> 개발자가 만든 화면</figcaption><div class="phone"><iframe id="app" title="앱 화면" tabindex="-1"></iframe><div id="marks"></div></div></figure>
+    </div>
+    <p class="legend" id="legend" hidden><span class="k-app"></span>앱에서 다른 곳<span class="k-design"></span>시안의 위치</p>
+  </section>
+  <section class="result" aria-labelledby="title">
+    <h2 id="title" aria-live="polite">두 화면에 다른 곳이 3개 있어요</h2>
+    <p id="summary">먼저 눈으로 찾아본 뒤 자동으로 찾기를 눌러 보세요</p>
+    <div id="after" hidden>
+      <div class="next"><button id="again" class="second" type="button">다른 문제 보기</button><button id="make" class="second" type="button">직접 바꿔 보기</button></div>
+      <button id="fix" class="second" type="button">시안대로 고치고 다시 찾기</button>
+      <div class="tabs" role="tablist" aria-label="찾은 결과">
+        <button role="tab" id="t-list" aria-controls="p-list" type="button">다른 곳</button>
+        <button role="tab" id="t-jira" aria-controls="p-jira" type="button">수정 요청</button>
+        <button role="tab" id="t-talk" aria-controls="p-talk" type="button">카카오톡 알림</button>
+      </div>
+      <div role="tabpanel" id="p-list" aria-labelledby="t-list"></div>
+      <div role="tabpanel" id="p-jira" aria-labelledby="t-jira"></div>
+      <div role="tabpanel" id="p-talk" aria-labelledby="t-talk"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <section>
+    <h2>왜 장바구니 화면인가요?</h2>
+    <p>오늘의집에서 가구를 담아 보니 착불 배송비가 합계에 없었어요. 합계에는 배송비가 0원으로 나오고, 주문서에서는 착불 금액이 보이지 않았어요. 앱스토어에도 착불 배송비를 늦게 알아서 잘못 살 뻔했다는 리뷰가 있어요</p>
+    <p>그래서 화면은 거의 그대로 두고, 합계에 ‘받을 때 낼 착불 배송비’ 한 줄을 더했어요. 처음 나오는 문제에서 이 줄이 빠진 것도 찾아내요</p>
+  </section>
+  <section>
+    <h2>어떻게 찾나요?</h2>
+    <p>글자, 상자, 아이콘의 위치와 크기와 색을 재서 시안과 비교해요. 실제로 쓰는 도구의 비교 코드가 이 페이지에서 그대로 돌아요</p>
+    <p>체험판에서는 Figma 대신 미리 넣어 둔 시안을 써요. Jira와 카카오톡 내용은 예시이고 실제로 보내지 않아요</p>
+  </section>
+  <p class="notice">오늘의집에 지원하며 실제 화면을 참고해 다시 그린 제안 시안이에요. 오늘의집이 만든 화면이 아니고, 상품과 가격은 지어냈고 상품 사진은 AI로 만들었어요</p>
+</footer>
+<script src="engine.js"></script>
+<script src="cart.js"></script>
+<script src="screen.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

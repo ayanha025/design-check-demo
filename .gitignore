@@ -1,0 +1,17 @@
+# 체험판을 여는 데 필요한 파일만 올린다. 레퍼런스에는 개인 정보가 있어 절대 올리지 않는다
+/*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/style.css
+!/app.js
+!/screen.js
+!/cart.js
+!/cart.html
+!/cart.css
+!/engine.js
+!/PretendardVariable.woff2
+!/images/
+/images/*
+!/images/sofa.jpg

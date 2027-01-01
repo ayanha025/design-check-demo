@@ -1,0 +1,104 @@
+@font-face{font-family:Pretendard;src:url(PretendardVariable.woff2);font-weight:45 920;font-display:swap}
+/* 글자는 네 단계만: 결과 24 · 제목 18 · 본문 15 · 보조 13 */
+:root{--ink:#1d1f23;--sub:#5d636d;--line:#e1e4e9;--bg:#f3f4f6;--app:#d9202b;--design:#1f6feb;--s:.78;--t1:700 24px/1.35;--t2:700 18px/1.4;--t3:400 15px/1.55;--t4:500 13px/1.5;--f:Pretendard,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font:var(--t3) var(--f);color:var(--ink);background:var(--bg);word-break:keep-all;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--design);outline-offset:2px}
+h1{font:var(--t1) var(--f);letter-spacing:-.025em}
+h2{font:var(--t2) var(--f);letter-spacing:-.02em}
+.top,main,footer{max-width:1400px;margin:0 auto;padding-inline:32px}
+.top{display:flex;align-items:baseline;gap:16px;padding-block:20px 16px}
+.top p{color:var(--sub)}
+main{display:grid;grid-template-columns:232px auto minmax(300px,1fr);gap:32px;align-items:start}
+
+.main,.second{height:44px;border-radius:10px;padding:0 20px;font-weight:600;white-space:nowrap}
+.main{border:0;background:var(--ink);color:#fff;min-width:132px}
+.main:disabled{background:#a7adb7;cursor:default}
+.second{border:1px solid #c3c8d0;background:#fff}
+.text{border:0;background:none;padding:0;min-height:44px;font:var(--t4) var(--f);color:var(--sub);text-decoration:underline;text-underline-offset:3px}
+
+.panel-head{display:flex;justify-content:space-between;align-items:center;height:44px}
+#changes fieldset{border:0;padding:0;margin-top:12px}
+#changes fieldset+fieldset{margin-top:20px}
+#changes legend{font:var(--t4) var(--f);color:var(--sub);padding:0 0 4px}
+#changes label{display:flex;align-items:center;gap:10px;min-height:34px;cursor:pointer}
+#changes input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--ink);cursor:pointer}
+#changes label:has(:checked){font-weight:600}
+/* 처음에는 미리 바꿔 둔 문제만 보인다. 바꾸기 목록은 '직접 바꿔 보기'에서 */
+[data-mode=look] .controls,[data-mode=look] #shuffle,[data-mode=make] .next{display:none}
+[data-mode=look] main{grid-template-columns:auto minmax(300px,1fr)}
+@media(min-width:860px){[data-mode=look] #status{visibility:hidden}}
+.next{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.flip{display:none}
+#c-title{outline:0}
+
+.bar{display:flex;align-items:center;gap:8px;height:44px;margin-bottom:12px}
+#status{flex:1;color:var(--sub);min-width:0}
+.phones{display:flex;gap:20px}
+figure{margin:0}
+figcaption b{font-weight:700;color:var(--ink);margin-right:4px}
+figcaption{font:var(--t4) var(--f);color:var(--sub);margin-bottom:6px}
+.phone{width:calc(375px*var(--s));height:calc(812px*var(--s));position:relative;overflow:hidden;border-radius:22px;background:#fff;box-shadow:0 0 0 1px #d3d7dd}
+.phone iframe{border:0;width:375px;height:812px;transform:scale(var(--s));transform-origin:0 0;pointer-events:none;display:block}
+#marks{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--s));width:375px;height:812px;pointer-events:none}
+#marks i{position:absolute;border-radius:6px}
+#marks .a{border:2.5px solid var(--app)}
+#marks .d{border:2.5px dashed var(--design)}
+#marks b{position:absolute;min-width:24px;height:24px;border-radius:12px;padding:0 6px;background:var(--app);color:#fff;font:700 15px/24px var(--f);text-align:center}
+#marks .dim{opacity:.18}
+.legend{font:var(--t4) var(--f);color:var(--sub);margin-top:10px;display:flex;align-items:center;gap:6px}
+.legend span{width:20px;height:13px;border-radius:3px}
+.k-app{border:2px solid var(--app)}.k-design{border:2px dashed var(--design);margin-left:12px}
+
+.result{background:#fff;border-radius:16px;padding:24px 28px 28px;min-width:0}
+.result h2{font:var(--t1) var(--f);letter-spacing:-.025em;scroll-margin:76px}
+#summary{color:var(--sub);margin-top:4px}
+.tabs{display:flex;gap:20px;border-bottom:1px solid var(--line);margin-top:16px}
+.tabs button{border:0;background:none;padding:0;height:44px;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--ink)}
+#p-list ol{list-style:none;padding:8px 0 0}
+#p-list button{display:grid;grid-template-columns:22px 1fr;gap:10px;width:calc(100% + 24px);margin:0 -12px;padding:10px 12px;border-radius:10px;text-align:left;border:0;background:none;align-items:start}
+#p-list button:hover{background:var(--bg)}
+#p-list button>b{width:22px;height:22px;border-radius:11px;background:var(--app);color:#fff;font:700 13px/22px var(--f);text-align:center}
+#p-list small,.quiet{display:block;font:var(--t4) var(--f);color:var(--sub)}
+#p-list button[aria-pressed=true]{background:#fdeeee}
+.quiet{padding-top:12px}
+#fix{margin-top:16px}
+.ticket{padding:16px 0;border-bottom:1px solid var(--line)}
+.ticket h3{font:600 15px/1.5 var(--f)}
+.ticket table{border-collapse:collapse;width:100%;font:var(--t4) var(--f);margin-top:8px}
+.ticket th{text-align:left;color:var(--sub);font-weight:500;padding:3px 8px 3px 0;width:76px;vertical-align:top}
+.ticket td{padding:3px 0}
+.ticket td.d{color:var(--design)}.ticket td.a{color:var(--app)}
+.talk{background:#b9cbd9;border-radius:12px;padding:16px;margin-top:12px}
+.talk p{background:#fff;border-radius:4px 14px 14px 14px;padding:10px 14px;white-space:pre-line;width:fit-content;max-width:94%}
+.talk .me{background:#ffe45c;border-radius:14px 4px 14px 14px;margin:0 0 8px auto}
+
+footer{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;padding-block:56px 56px}
+footer section p{color:var(--sub);margin-top:8px;max-width:600px}
+.notice{grid-column:1/-1;font:var(--t4) var(--f);color:var(--sub);border-top:1px solid var(--line);padding-top:16px}
+
+@media(max-width:1179px){[data-mode=make] main{grid-template-columns:220px auto;justify-content:start}[data-mode=make] .result{grid-column:1/-1}}
+@media(max-width:859px){
+  .top,main,footer{padding-inline:20px}.top{display:block;padding-block:20px 8px}
+  [data-mode] main{grid-template-columns:minmax(0,1fr);gap:24px}
+  .stage{order:-2}.result{order:-1;padding:20px}
+  .bar{position:sticky;top:0;z-index:2;background:var(--bg);height:60px;margin:0 -20px 4px;padding:0 20px}
+  .phones{gap:14px}.phone{border-radius:14px}
+  .main{min-width:0}.main,.second{padding:0 16px}
+  #changes label{min-height:44px}
+  footer{grid-template-columns:1fr}
+}
+@media(max-width:599px){
+  .bar{flex-wrap:wrap;height:auto;padding-block:8px}
+  .flip{display:grid;grid-template-columns:1fr 1fr;width:100%;padding:3px;border-radius:12px;background:#e1e4e9}
+  .flip small{display:block;font:var(--t4) var(--f);line-height:1.3}
+  .flip button{height:48px;line-height:1.3;border:0;border-radius:9px;background:none;color:var(--sub)}
+  .flip [aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600}
+  .phones{display:grid;justify-items:center;scroll-margin-top:126px}.phones figure{grid-area:1/1}
+  figcaption{display:none}
+  /* display:none 이면 봇이 크기를 잴 수 없어서 안 보이게만 한다 */
+  .phones[data-view=app] .f-design,.phones[data-view=design] .f-app{visibility:hidden}
+}
